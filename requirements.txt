@@ -1,0 +1,11 @@
+
+Flask
+requests
+python-dotenv
+Flask-SQLAlchemy
+Flask-Caching
+Flask-Login
+Flask-WTF
+APScheduler
+gunicorn
+psycopg2-binary

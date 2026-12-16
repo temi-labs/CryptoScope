@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Watchlist | CryptoScope{% endblock %}
+
+{% block breadcrumb %}Personal / Watchlist{% endblock %}
+
+{% block page_heading %}My Watchlist{% endblock %}
+
+{% block content %}
+
+<!-- Watchlist introduction -->
+<section class="watchlist-intro">
+    <div>
+        <p class="section-eyebrow">YOUR PERSONAL COLLECTION</p>
+        <h2>Keep an eye on what matters.</h2>
+        <p class="section-description">
+            Track your favourite cryptocurrencies in one place.
+        </p>
+    </div>
+
+    <a href="{{ url_for('pages.trending') }}" class="watchlist-explore">
+        <i data-lucide="plus"></i>
+        Explore coins
+    </a>
+</section>
+
+<!-- Watchlist statistics -->
+<section class="watchlist-stats">
+
+    <article class="watchlist-stat-card">
+        <div class="watchlist-stat-icon">
+            <i data-lucide="star"></i>
+        </div>
+        <div>
+            <p>Saved coins</p>
+            <h3 id="watchlist-count">0</h3>
+        </div>
+    </article>
+
+    <article class="watchlist-stat-card">
+        <div class="watchlist-stat-icon">
+            <i data-lucide="trending-up"></i>
+        </div>
+        <div>
+            <p>Top performer</p>
+            <h3 id="watchlist-top-performer">--</h3>
+        </div>
+    </article>
+
+    <article class="watchlist-stat-card">
+        <div class="watchlist-stat-icon">
+            <i data-lucide="activity"></i>
+        </div>
+        <div>
+            <p>Average 24h change</p>
+            <h3 id="watchlist-average-change">--</h3>
+        </div>
+    </article>
+
+</section>
+
+<!-- Saved coins panel -->
+<section class="panel watchlist-panel">
+
+    <div class="panel-header watchlist-header">
+        <div>
+            <h3>Saved cryptocurrencies</h3>
+            <p>Your personally selected coins</p>
+        </div>
+
+        <span class="watchlist-total" id="watchlist-total">
+            0 assets
+        </span>
+    </div>
+
+    <!-- Search -->
+    <div class="watchlist-toolbar">
+        <div class="watchlist-search">
+            <i data-lucide="search"></i>
+            <input
+                type="search"
+                id="watchlist-search"
+                placeholder="Search your watchlist..."
+                autocomplete="off">
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="watchlist-table-wrapper">
+
+        <table class="watchlist-table">
+
+            <thead>
+                <tr>
+                    <th>Asset</th>
+                    <th>Price</th>
+                    <th>24H Change</th>
+                    <th>Market Cap</th>
+                    <th>Volume (24H)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="watchlist-table-body">
+                <!-- JavaScript will render saved coins here -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Empty state -->
+    <div class="watchlist-empty" id="watchlist-empty" hidden>
+        <div class="watchlist-empty-icon">
+            <i data-lucide="star"></i>
+        </div>
+
+        <h3>Your watchlist is empty</h3>
+
+        <p>
+            You haven't saved any cryptocurrencies yet.
+            Explore the market and add coins you want to follow.
+        </p>
+
+        <a href="{{ url_for('pages.trending') }}">
+            Explore trending coins
+            <i data-lucide="arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+    window.watchlistCoinsData = {{ watchlist_coins | tojson }};
+    window.watchlistApiError = {{ api_error | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/watchlist.js') }}" defer></script>
+{% endblock %}
+

@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | CryptoScope</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='images/cryptoscope-favicon.jpg') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <a href="{{ url_for('pages.dashboard') }}" class="brand auth-brand">
+                <span class="brand-icon">C</span>
+                <span>Crypto<span class="brand-accent">Scope</span></span>
+            </a>
+
+            <div class="auth-heading">
+                <h1>Create your account</h1>
+                <p>Start tracking your Crypto Market.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="auth-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.register') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="auth-form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        maxlength="80"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        maxlength="120"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="At least 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                    <small id="password-feedback" class="password-feedback">
+                        Password must contain at least 8 characters.
+                    </small>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}">Log in</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById("password");
+        const passwordFeedback = document.getElementById("password-feedback");
+        const registerForm = passwordInput.closest("form");
+
+        passwordInput.addEventListener("input", () => {
+            const length = passwordInput.value.length;
+
+            if (length < 8) {
+                passwordFeedback.textContent =
+                    `Password must contain at least 8 characters. (${length}/8)`;
+                passwordFeedback.style.color = "#dc3545";
+            } else {
+                passwordFeedback.textContent = "Password length looks good.";
+                passwordFeedback.style.color = "#16A36A";
+            }
+        });
+
+        registerForm.addEventListener("submit", (event) => {
+            if (passwordInput.value.length < 8) {
+                event.preventDefault();
+                passwordFeedback.textContent =
+                    `Password must contain at least 8 characters. (${passwordInput.value.length}/8)`;
+                passwordFeedback.style.color = "#dc3545";
+                passwordInput.focus();
+            }
+        });
+    </script>
+
+</body>
+</html>

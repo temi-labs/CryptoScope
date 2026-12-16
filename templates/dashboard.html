@@ -1,0 +1,285 @@
+
+{% extends "base.html" %}
+
+{% block title %}CryptoScope | Market Overview{% endblock %}
+
+{% block breadcrumb %}Overview{% endblock %}
+
+{% block page_heading %}Market Overview{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <h2>Explore the crypto market.</h2>
+        <p>Monitor prices, discover trends and compare digital assets.</p>
+    </div>
+    <div class="market-date" id="current-date"></div>
+</section>
+
+{% if using_stale_data %}
+<div class="stale-data-notice">
+    <i data-lucide="clock"></i>
+    <span>Showing previously cached market data. Live updates are temporarily unavailable.</span>
+</div>
+{% endif %}
+
+<section class="stats-grid">
+
+    <article class="stat-card">
+        <p>Total Market Cap</p>
+        <h2 id="dashboard-market-cap">Loading...</h2>
+        <span id="dashboard-market-cap-change" class="neutral">Loading...</span>
+    </article>
+
+    <article class="stat-card">
+        <p>24h Trading Volume</p>
+        <h2 id="dashboard-trading-volume">Loading...</h2>
+        <span id="dashboard-trading-volume-note" class="neutral">Global trading activity</span>
+    </article>
+
+    <article class="stat-card">
+        <p>Bitcoin Dominance</p>
+        <h2 id="dashboard-btc-dominance">Loading...</h2>
+        <span id="dashboard-btc-dominance-note" class="neutral">Share of total market cap</span>
+    </article>
+
+    <article class="stat-card">
+        <p>Active Cryptocurrencies</p>
+        <h2 id="dashboard-active-cryptocurrencies">Loading...</h2>
+        <span id="dashboard-active-cryptocurrencies-note" class="neutral">Tracked assets</span>
+    </article>
+
+</section>
+
+<section class="content-grid">
+
+    <article class="panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MARKET PERFORMANCE</p>
+                <h3>Bitcoin Price Overview</h3>
+            </div>
+
+            <div class="custom-dropdown" id="chart-range-dropdown">
+                <button
+                    type="button"
+                    class="dropdown-trigger"
+                    id="chart-range-trigger"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                >
+                    <span id="chart-range-label">7 Days</span>
+                    <i data-lucide="chevron-down"></i>
+                </button>
+
+                <div class="dropdown-menu" id="chart-range-menu" hidden>
+                    <button type="button" class="dropdown-option active" data-value="7">
+                        <span>7 Days</span>
+                        <i data-lucide="check" class="dropdown-check"></i>
+                    </button>
+                    <button type="button" class="dropdown-option" data-value="14">
+                        <span>14 Days</span>
+                        <i data-lucide="check" class="dropdown-check"></i>
+                    </button>
+                    <button type="button" class="dropdown-option" data-value="30">
+                        <span>30 Days</span>
+                        <i data-lucide="check" class="dropdown-check"></i>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-summary">
+            <h2 id="bitcoin-current-price">Loading...</h2>
+            <span id="bitcoin-price-change">Loading...</span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="marketChart"></canvas>
+        </div>
+    </article>
+
+    <article class="panel trending-panel" id="trending">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">WHAT'S HOT</p>
+                <h3>Trending Coins</h3>
+            </div>
+            <a href="{{ url_for('pages.trending') }}" class="text-link">
+                View all →
+            </a>
+        </div>
+
+        <div id="trending-list" class="coin-list"></div>
+    </article>
+
+</section>
+
+<section class="panel market-panel" id="markets">
+
+    <div class="panel-heading market-heading">
+        <div>
+            <p class="eyebrow">LIVE MARKET</p>
+            <h3>Cryptocurrency Market</h3>
+        </div>
+
+        <input
+            type="search"
+            id="coin-search"
+            placeholder="Search cryptocurrencies..."
+        >
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Asset</th>
+                    <th>Price</th>
+                    <th>24h Change</th>
+                    <th>Market Cap</th>
+                    <th>Volume (24h)</th>
+                </tr>
+            </thead>
+
+            <tbody id="market-table-body"></tbody>
+        </table>
+    </div>
+
+</section>
+
+<section class="content-grid lower-grid">
+
+    <article class="panel" id="comparison">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">ANALYZE ASSETS</p>
+                <h3>Coin Comparison</h3>
+            </div>
+        </div>
+
+        <p class="panel-description">
+            Compare the prices of two cryptocurrencies.
+        </p>
+
+
+
+        <div class="comparison-controls">
+            <div class="custom-dropdown" id="coin-one-dropdown">
+                <button
+                    type="button"
+                    class="dropdown-trigger"
+                    id="coin-one-trigger"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                >
+                    <span id="coin-one-label">Select first coin</span>
+                    <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="dropdown-menu" id="coin-one-menu" hidden>
+                    <!-- Options will be populated by dashboard.js -->
+                    <!--you feel me hehehe-->
+                </div>
+            </div>
+
+            <span>VS</span>
+
+            <div class="custom-dropdown" id="coin-two-dropdown">
+                <button
+                    type="button"
+                    class="dropdown-trigger"
+                    id="coin-two-trigger"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                >
+                    <span id="coin-two-label">Select second coin</span>
+                    <i data-lucide="chevron-down"></i>
+                </button>
+                    <div class="dropdown-menu" id="coin-two-menu" hidden>
+                    <!-- Options will be populated by dashboard.js -->
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="comparison-result" class="comparison-result">
+            Select two coins to compare.
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MARKET MOVEMENT</p>
+                <h3>Top Gainers & Losers</h3>
+            </div>
+        </div>
+
+        <div class="movement-columns">
+            <div>
+                <h4 class="positive">Top Gainers</h4>
+                <div id="gainers-list"></div>
+            </div>
+
+            <div>
+                <h4 class="negative">Top Losers</h4>
+                <div id="losers-list"></div>
+            </div>
+        </div>
+    </article>
+
+</section>
+
+<section class="content-grid lower-grid">
+
+    <article class="panel" id="categories">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">EXPLORE THE MARKET</p>
+                <h3>Market Categories</h3>
+            </div>
+        </div>
+
+        <div id="categories-list" class="category-list"></div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">NEW DISCOVERIES</p>
+                <h3>Recently Added</h3>
+            </div>
+        </div>
+
+        <div id="recent-list" class="coin-list"></div>
+    </article>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    window.dashboardCoinsData = {{ dashboard_coins | tojson }};
+    window.dashboardApiError = {{ api_error | tojson }};
+    window.dashboardTrendingData = {{ dashboard_trending | tojson }};
+    window.dashboardTrendingError = {{ trending_api_error | tojson }};
+    window.dashboardGlobalData = {{ global_data | tojson }};
+    window.dashboardGlobalError = {{ global_api_error | tojson }};
+    window.dashboardCategoriesData = {{ dashboard_categories | tojson }};
+    window.dashboardCategoriesError = {{ categories_api_error | tojson }};
+    window.dashboardRecentCoinsData = {{ recent_coins_data | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,159 @@
+
+{% extends "base.html" %}
+
+{% block title %}Categories | CryptoScope{% endblock %}
+{% block breadcrumb %}Explore / Categories{% endblock %}
+{% block page_heading %}Crypto Categories{% endblock %}
+
+{% block content %}
+
+<section class="categories-page">
+
+    <!-- INTRO -->
+    <div class="categories-intro">
+        <div>
+            <h2>Explore Crypto Categories</h2>
+            <p>
+                Discover different sectors of the cryptocurrency market
+                and see how they're performing.
+            </p>
+        </div>
+        <span class="demo-label">Live market data</span>
+    </div>
+
+    <!-- MARKET SUMMARY -->
+    <div class="categories-summary">
+
+        <div class="category-summary-card">
+            <span>Total Categories</span>
+            <h3 id="total-categories">--</h3>
+            <small>Market sectors</small>
+        </div>
+
+        <div class="category-summary-card">
+            <span>Largest Category</span>
+            <h3 id="largest-category">--</h3>
+            <small id="largest-category-cap">Market Cap: --</small>
+        </div>
+
+        <div class="category-summary-card">
+            <span>Top Performing</span>
+            <h3 id="top-performing-category">--</h3>
+            <small id="top-performing-change">24h change: --</small>
+        </div>
+
+    </div>
+
+    <!-- CATEGORY CARDS -->
+    <div class="categories-section">
+
+        <div class="categories-section-heading">
+            <div>
+                <h3>Popular Categories</h3>
+                <p>Explore the most notable cryptocurrency sectors.</p>
+            </div>
+        </div>
+
+        <div class="categories-grid" id="categories-grid">
+            <!-- Live category cards will be rendered here -->
+        </div>
+    </div>
+
+    <!-- CATEGORY MARKET TABLE -->
+    <div class="panel categories-market-panel">
+
+        <div class="categories-table-heading">
+            <div>
+                <h3>Category Market Overview</h3>
+                <p>Compare performance across cryptocurrency sectors.</p>
+            </div>
+
+            <div class="categories-table-controls">
+                <input
+                    type="search"
+                    id="category-search"
+                    placeholder="Search categories..."
+                >
+
+                <select id="category-sort">
+                    <option value="marketcap">Market Cap</option>
+                    <option value="change">24h Performance</option>
+                    <option value="name">Name</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="categories-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Market Cap</th>
+                        <th>24h Change</th>
+                        <th>Top Coin</th>
+                    </tr>
+                </thead>
+
+                <tbody id="categories-table-body">
+
+                    <tr data-name="Layer 1" data-marketcap="850.4" data-change="5.24">
+                        <td><strong>Layer 1</strong></td>
+                        <td>$850.4B</td>
+                        <td class="positive">+5.24%</td>
+                        <td>Bitcoin</td>
+                    </tr>
+
+                    <tr data-name="DeFi" data-marketcap="92.6" data-change="3.18">
+                        <td><strong>DeFi</strong></td>
+                        <td>$92.6B</td>
+                        <td class="positive">+3.18%</td>
+                        <td>Chainlink</td>
+                    </tr>
+
+                    <tr data-name="Gaming" data-marketcap="18.2" data-change="-1.36">
+                        <td><strong>Gaming</strong></td>
+                        <td>$18.2B</td>
+                        <td class="negative">−1.36%</td>
+                        <td>Immutable</td>
+                    </tr>
+
+                    <tr data-name="AI & Big Data" data-marketcap="27.8" data-change="8.42">
+                        <td><strong>AI & Big Data</strong></td>
+                        <td>$27.8B</td>
+                        <td class="positive">+8.42%</td>
+                        <td>Render</td>
+                    </tr>
+
+                    <tr data-name="Meme Coins" data-marketcap="54.3" data-change="-2.15">
+                        <td><strong>Meme Coins</strong></td>
+                        <td>$54.3B</td>
+                        <td class="negative">−2.15%</td>
+                        <td>Dogecoin</td>
+                    </tr>
+
+                    <tr data-name="Infrastructure" data-marketcap="41.7" data-change="2.76">
+                        <td><strong>Infrastructure</strong></td>
+                        <td>$41.7B</td>
+                        <td class="positive">+2.76%</td>
+                        <td>Chainlink</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    window.categoriesData = {{ categories_data | tojson }};
+    window.categoriesApiError = {{ api_error | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/categories.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{% block title %}CryptoScope{% endblock %}</title>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/cryptoscope-favicon.jpg') }}">
+
+    <!-- Typography: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide icon library -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_head %}{% endblock %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+
+    <script>
+        try {
+            if (!sessionStorage.getItem("cryptoscope-visited")) {
+                document.documentElement.classList.add("show-preloader");
+                sessionStorage.setItem("cryptoscope-visited", "true");
+            }
+        } catch (error) {
+            console.warn("Session storage unavailable.");
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Initial page loader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">C</div>
+            <h2>Crypto<span>Scope</span></h2>
+            <p>Understanding the market...</p>
+            <div class="loader-track">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile menu backdrop -->
+    <div class="menu-backdrop" id="menu-backdrop"></div>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="{{ url_for('pages.dashboard') }}" class="brand">
+                <span class="brand-icon">C</span>
+                <span>Crypto<span class="brand-accent">Scope</span></span>
+            </a>
+
+            <nav class="side-nav">
+
+                <p class="nav-label">MENU</p>
+
+                <a href="{{ url_for('pages.dashboard') }}"
+                    class="nav-link {% if request.endpoint == 'pages.dashboard' %}active{% endif %}">
+                    <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="{{ url_for('pages.markets') }}"
+                    class="nav-link {% if request.endpoint == 'pages.markets' %}active{% endif %}">
+                    <i data-lucide="chart-column" aria-hidden="true"></i>
+                    <span>Markets</span>
+                </a>
+
+                <a href="{{ url_for('pages.trending') }}"
+                    class="nav-link {% if request.endpoint == 'pages.trending' %}active{% endif %}">
+                    <i data-lucide="trending-up" aria-hidden="true"></i>
+                    <span>Trending</span>
+                </a>
+
+                <a href="{{ url_for('pages.compare') }}"
+                    class="nav-link {% if request.endpoint == 'pages.compare' %}active{% endif %}">
+                    <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+                    <span>Compare Coins</span>
+                </a>
+
+                <a href="{{ url_for('pages.categories') }}"
+                    class="nav-link {% if request.endpoint == 'pages.categories' %}active{% endif %}">
+                    <i data-lucide="grid-2x2" aria-hidden="true"></i>
+                    <span>Categories</span>
+                </a>
+
+                <p class="nav-label second-label">PERSONAL</p>
+
+                <a href="{{ url_for('pages.watchlist') }}"
+                    class="nav-link {% if request.endpoint == 'pages.watchlist' %}active{% endif %}">
+                    <i data-lucide="star" aria-hidden="true"></i>
+                    <span>Watchlist</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-note">
+                    <i data-lucide="sparkles" class="note-icon" aria-hidden="true"></i>
+                    <p>
+                        Track the market.<br>
+                        <strong>Understand the movement.</strong>
+                    </p>
+                </div>
+
+                <p class="version">CryptoScope v1.0</p>
+
+            </div>
+
+        </aside>
+
+        <!-- Main website area -->
+        <main class="main-content">
+
+            <!-- Mobile header -->
+            <header class="mobile-header">
+
+                <a href="{{ url_for('pages.dashboard') }}" class="brand">
+                    <span class="brand-icon">C</span>
+                    <span>Crypto<span class="brand-accent">Scope</span></span>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="sidebar">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </header>
+
+            <!-- Desktop page heading -->
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">
+                        Workspace / <strong>{% block breadcrumb %}Overview{% endblock %}</strong>
+                    </p>
+
+                    <h1>{% block page_heading %}Market Overview{% endblock %}</h1>
+                </div>
+
+        
+                <div class="topbar-actions">
+
+
+                    <label class="switch" title="Toggle dark mode">
+                        <input
+                            type="checkbox"
+                            id="theme-toggle"
+                            aria-label="Enable dark mode"
+                        >
+                        <span class="slider"></span>
+                    </label>
+
+                    <div class="account-menu">
+                        <button
+                            type="button"
+                            class="avatar"
+                            id="account-menu-toggle"
+                            aria-label="Open account menu"
+                            aria-expanded="false"
+                        >
+                            {% if current_user.is_authenticated %}
+                                {% set name_parts = current_user.username.replace('_', ' ').split() %}
+                                {% if name_parts|length > 1 %}
+                                    {{ (name_parts[0][0] ~ name_parts[1][0])|upper }}
+                                {% else %}
+                                    {{ current_user.username[:2]|upper }}
+                                {% endif %}
+                            {% else %}
+                                CS
+                            {% endif %}
+                        </button>
+
+                        <div class="account-dropdown" id="account-dropdown">
+                            {% if current_user.is_authenticated %}
+                            <div class="account-dropdown-header">
+                                <strong>{{ current_user.username }}</strong>
+                                <span>{{ current_user.email }}</span>
+                            </div>
+
+                            <div class="account-dropdown-divider"></div>
+
+                            <form action="{{ url_for('auth.logout') }}" method="POST">
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+                                <button type="submit" class="account-dropdown-link logout-link">
+                                    Log out
+                                </button>
+                            </form>
+                            {% else %}
+                                <a href="{{ url_for('auth.login') }}" class="account-dropdown-link">
+                                    Log in
+                                </a>
+
+                                <a href="{{ url_for('auth.register') }}" class="account-dropdown-link">
+                                    Create account
+                                </a>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </header>
+
+            <!-- Individual page content -->
+            <div class="page-content">
+                {% block content %}{% endblock %}
+            </div>
+
+            <footer class="footer">
+                <p>© 2026 CryptoScope. Cryptocurrency market tracking made simple.</p>
+                <span>Market data shown is illustrative demo data.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/watchlist-api.js') }}"></script>
+
+
+    {% block scripts %}{% endblock %}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.lucide) {
+                lucide.createIcons();
+            } else {
+                console.error("Lucide failed to load.");
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+
+{% extends "base.html" %}
+
+{% block title %}CryptoScope | Trending{% endblock %}
+{% block breadcrumb %}Trending{% endblock %}
+{% block page_heading %}Trending Cryptocurrencies{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section trending-welcome">
+    <div>
+        <p class="eyebrow">MARKET DISCOVERY</p>
+        <h2>What's moving the market?</h2>
+        <p>Discover popular cryptocurrencies and follow the latest market movements.</p>
+    </div>
+    <span class="demo-status">● DEMO DATA</span>
+</section>
+
+<section class="trending-highlight-grid">
+
+    <article class="trending-highlight">
+        <div class="highlight-top">
+            <span>🔥</span>
+            <span class="highlight-label">MOST TRENDING</span>
+        </div>
+        <h3 id="most-trending-name">Loading...</h3>
+        <p id="most-trending-symbol">--</p>
+        <strong id="most-trending-score">--</strong>
+        <small>Trending score</small>
+    </article>
+
+    <article class="trending-highlight">
+        <div class="highlight-top">
+            <span>🚀</span>
+            <span class="highlight-label">TOP GAINER</span>
+        </div>
+        <h3 id="top-gainer-name">Loading...</h3>
+        <p id="top-gainer-symbol">--</p>
+        <strong class="positive" id="top-gainer-change">--</strong>
+        <small>Price change in selected period</small>
+    </article>
+
+    <article class="trending-highlight">
+        <div class="highlight-top">
+            <span>👀</span>
+            <span class="highlight-label">MOST WATCHED</span>
+        </div>
+        <h3 id="most-watched-name">Loading...</h3>
+        <p id="most-watched-symbol">--</p>
+        <strong id="most-watched-count">--</strong>
+        <small>Demo interest score</small>
+    </article>
+
+</section>
+
+<section class="panel trending-page-panel">
+
+    <div class="trending-page-heading">
+        <div>
+            <p class="eyebrow">DISCOVER ASSETS</p>
+            <h3>Trending Coins</h3>
+            <p class="panel-description">
+                Cryptocurrencies gaining attention in our demo market.
+            </p>
+        </div>
+
+        <div class="trending-period" role="group" aria-label="Performance period">
+            <button class="period-button active" data-period="24h">24H</button>
+            <button class="period-button" data-period="7d">7D</button>
+            <button class="period-button" data-period="30d">30D</button>
+        </div>
+    </div>
+
+    <div class="trending-toolbar">
+        <label class="trending-search">
+            <span>⌕</span>
+            <input
+                id="trending-search"
+                type="search"
+                placeholder="Search trending coins..."
+                autocomplete="off"
+            >
+        </label>
+
+        
+        <div class="trending-sort-dropdown">
+            <button
+                type="button"
+                class="trending-sort-trigger"
+                id="trending-sort-trigger"
+                aria-expanded="false"
+                aria-haspopup="true"
+            >
+                <span id="trending-sort-label">Trending score</span>
+                <i data-lucide="chevron-down"></i>
+            </button>
+
+            <div class="trending-sort-menu" id="trending-sort-menu">
+                <button type="button"
+                    class="trending-sort-option selected"
+                    data-value="rank">
+                    Trending rank
+                </button>
+
+                <button type="button"
+                    class="trending-sort-option"
+                    data-value="change">
+                    Price change
+                </button>
+
+                <button type="button"
+                    class="trending-sort-option"
+                    data-value="volume">
+                    Trading volume
+                </button>
+
+                <button type="button"
+                    class="trending-sort-option"
+                    data-value="marketCap">
+                    Market cap
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="trending-table-wrap">
+        <table class="trending-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Cryptocurrency</th>
+                    <th>Price</th>
+                    <th>24h Change</th>
+                    <th>Trending Rank</th>
+                    <th>Volume (24h)</th>
+                    <th>Watchlist</th>
+                </tr>
+            </thead>
+
+            <tbody id="trending-table-body">
+                {% for item in range(6) %}
+                <tr class="trending-skeleton-row">
+                    <td><div class="skeleton skeleton-text"></div></td>
+                    <td>
+                        <div class="skeleton-asset">
+                            <div class="skeleton skeleton-circle"></div>
+                            <div class="skeleton-lines">
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-text short"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><div class="skeleton skeleton-text"></div></td>
+                    <td><div class="skeleton skeleton-text"></div></td>
+                    <td><div class="skeleton skeleton-text"></div></td>
+                    <td><div class="skeleton skeleton-text"></div></td>
+                    <td><div class="skeleton skeleton-circle"></div></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="trending-footer">
+        <p id="trending-result-count">Loading trending assets...</p>
+        <span>Demo rankings · Not investment advice</span>
+    </div>
+
+</section>
+
+<section class="trending-bottom-grid">
+
+    <article class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">POSITIVE MOMENTUM</p>
+                <h3>Biggest Movers</h3>
+            </div>
+        </div>
+        <div id="biggest-movers-list" class="movers-list"></div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MARKET INSIGHTS</p>
+                <h3>Trending Activity</h3>
+            </div>
+        </div>
+
+        <div class="activity-content">
+            <div class="activity-icon">
+                <i data-lucide="activity"></i>
+            </div>
+            <h4 id="market-momentum-title">Analyzing market momentum...</h4>
+            <p id="market-momentum-description">
+                Live market activity will appear here.
+            </p>
+
+            <div class="market-insight-stats">
+                <div>
+                    <strong id="trending-total">--</strong>
+                    <span>Trending coins</span>
+                </div>
+
+                <div>
+                    <strong id="trending-gainers">--</strong>
+                    <span>Gaining</span>
+                </div>
+
+                <div>
+                    <strong id="trending-losers">--</strong>
+                    <span>Losing</span>
+                </div>
+
+            </div>
+        </div>
+    </article>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.trendingCoinsData = {{ trending_coins | tojson }};
+    window.trendingApiError = {{ api_error | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/trending.js') }}"></script>
+{% endblock %}

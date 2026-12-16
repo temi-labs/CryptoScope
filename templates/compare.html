@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+
+{% block title %}Compare Coins | CryptoScope{% endblock %}
+
+{% block breadcrumb %}Markets / Compare Coins{% endblock %}
+
+{% block page_heading %}Compare Coins{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <h2>Compare cryptocurrencies.</h2>
+        <p>Analyze prices, market performance and key statistics side by side.</p>
+    </div>
+</section>
+
+<section class="panel compare-selection-panel">
+
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">COIN SELECTION</p>
+            <h3>Choose cryptocurrencies</h3>
+        </div>
+    </div>
+
+    <div class="compare-selection">
+
+        <!-- FIRST COIN -->
+        <div class="compare-coin-selector">
+            <label>First cryptocurrency</label>
+
+            <div class="custom-dropdown compare-dropdown">
+                <button type="button"
+                    class="dropdown-trigger"
+                    id="coin-one-trigger"
+                    aria-expanded="false">
+                    <span id="coin-one-label">Bitcoin (BTC)</span>
+                    <i data-lucide="chevron-down"></i>
+                </button>
+
+                <div class="dropdown-menu" id="coin-one-menu" hidden></div>
+            </div>
+        </div>
+
+        <span class="compare-vs">VS</span>
+
+        <!-- SECOND COIN -->
+        <div class="compare-coin-selector">
+            <label>Second cryptocurrency</label>
+
+            <div class="custom-dropdown compare-dropdown">
+                <button type="button"
+                    class="dropdown-trigger"
+                    id="coin-two-trigger"
+                    aria-expanded="false">
+                    <span id="coin-two-label">Ethereum (ETH)</span>
+                    <i data-lucide="chevron-down"></i>
+                </button>
+
+                <div class="dropdown-menu" id="coin-two-menu" hidden>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" id="compare-button">
+            Compare Coins
+        </button>
+
+    </div>
+
+</section>
+
+<section class="compare-results" id="compare-results">
+
+    <div class="compare-coin-cards" id="compare-coin-cards"></div>
+
+    <div class="panel compare-chart-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">PRICE PERFORMANCE</p>
+                <h3>Performance Comparison</h3>
+            </div>
+        </div>
+
+        <div class="compare-chart-container">
+            <canvas id="compare-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel compare-statistics-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">MARKET ANALYSIS</p>
+                <h3>Side-by-side statistics</h3>
+            </div>
+        </div>
+
+        <div class="compare-statistics" id="compare-statistics"></div>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.compareCoinsData = {{ compare_coins | tojson }};
+    window.compareApiError = {{ api_error | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endblock %}
