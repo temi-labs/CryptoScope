@@ -5,6 +5,34 @@ from app.services.coingecko import get_all_coins
 def sync_coin_discoveries():
 
     coins = get_all_coins()
+    if not isinstance(coins, list) or not coins:
+        raise ValueError("CoinGecko returned an empty or invalid coin list.")
+
+    valid_coins = []
+
+    for coin in coins:
+        if not isinstance(coin, dict):
+            continue
+
+        if not all(
+            isinstance(coin.get(field), str) and coin[field].strip()
+            for field in ("id", "name", "symbol")
+        ):
+            continue
+
+        if (
+            len(coin["id"]) > 100
+            or len(coin["name"]) > 150
+            or len(coin["symbol"]) > 50
+        ):
+            continue
+
+        valid_coins.append(coin)
+
+    if not valid_coins:
+        raise ValueError("CoinGecko returned no valid coin records.")
+
+    coins = valid_coins
 
     existing_ids = {
         coin_id

@@ -17,7 +17,7 @@ class Coin(db.Model):
 
     name = db.Column(db.String(150), nullable=False)
 
-    symbol = db.Column(db.String(30), nullable=False)
+    symbol = db.Column(db.String(50), nullable=False)
 
     first_seen = db.Column(
         db.DateTime,
