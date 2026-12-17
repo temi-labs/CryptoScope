@@ -17,7 +17,7 @@ def load_user(user_id):
         return None
 
 
-def create_app():
+def create_app(test_config=None):
     app = Flask(
     __name__,
     template_folder="../templates",
@@ -25,6 +25,9 @@ def create_app():
     )
 
     app.config.from_object("config.Config")
+
+    if test_config is not None:
+        app.config.from_mapping(test_config)
 
     db.init_app(app)
     migrate.init_app(app, db)
@@ -38,10 +41,10 @@ def create_app():
     
     @login_manager.unauthorized_handler
     def handle_unauthorized():
-     if request.path.startswith("/api/"):
-        return jsonify({
-            "error": "Authentication required. Please log in."
-        }), 401
+        if request.path.startswith("/api/"):
+            return jsonify({
+                "error": "Authentication required. Please log in."
+            }), 401
 
         return redirect(url_for("auth.login", next=request.full_path))
 

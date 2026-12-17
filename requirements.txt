@@ -10,3 +10,4 @@ Flask-WTF
 APScheduler
 gunicorn
 psycopg2-binary
+pytest
