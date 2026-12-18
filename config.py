@@ -6,6 +6,7 @@ load_dotenv()
 
 
 class Config:
+    DEBUG = os.getenv("FLASK_DEBUG", "false").lower() == "true"
     SECRET_KEY = os.getenv("SECRET_KEY")
 
     if not SECRET_KEY:
@@ -33,6 +34,11 @@ class Config:
     SQLALCHEMY_DATABASE_URI = database_url
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+    SESSION_COOKIE_SECURE = (
+        os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true"
+    )
     
     CACHE_TYPE = "SimpleCache"
     CACHE_DEFAULT_TIMEOUT = 120
