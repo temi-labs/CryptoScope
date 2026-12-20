@@ -148,19 +148,24 @@ CryptoScope uses SQLite for local development and supports PostgreSQL for produc
 
 User accounts and watchlists are stored in the database, allowing each user to maintain their own saved cryptocurrencies.
 
-## Deployment
-
-The planned production deployment uses:
-
-- Render Web Service for the Flask application.
-- Render PostgreSQL for production database storage.
-- Render Background Worker for scheduled coin discovery.
-
 ## Project Status
 
 **Active Development**
 
 CryptoScope is being developed as a portfolio project, with ongoing improvements to its backend architecture, security, performance, and user experience.
+
+## Live Demo
+
+**CryptoScope:** https://cryptoscope-2ft0.onrender.com
+
+## Deployment
+
+- **Web Hosting:** Render (Free Web Service)
+- **Database:** Neon PostgreSQL
+- **Scheduled Coin Discovery:** GitHub Actions
+- **Production Server:** Gunicorn
+
+The production application is hosted on Render, uses Neon PostgreSQL for persistent data storage, and runs scheduled coin discovery through GitHub Actions.
 
 ## Author
 

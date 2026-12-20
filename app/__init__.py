@@ -52,6 +52,9 @@ def create_app(test_config=None):
 
     #with app.app_context():
     #    db.create_all()
+    @app.get("/healthz")
+    def health_check():
+        return jsonify({"status": "ok"}), 200
 
     app.register_blueprint(pages)
     app.register_blueprint(auth)
