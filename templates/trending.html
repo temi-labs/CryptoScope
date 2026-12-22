@@ -2,6 +2,7 @@
 {% extends "base.html" %}
 
 {% block title %}CryptoScope | Trending{% endblock %}
+{% block meta_description %}Discover trending cryptocurrencies and explore the digital assets gaining attention across the crypto market.{% endblock %}
 {% block breadcrumb %}Trending{% endblock %}
 {% block page_heading %}Trending Cryptocurrencies{% endblock %}
 
@@ -13,14 +14,14 @@
         <h2>What's moving the market?</h2>
         <p>Discover popular cryptocurrencies and follow the latest market movements.</p>
     </div>
-    <span class="demo-status">● DEMO DATA</span>
+    <span class="live-status">LIVE MARKET DATA</span>
 </section>
 
 <section class="trending-highlight-grid">
 
     <article class="trending-highlight">
         <div class="highlight-top">
-            <span>🔥</span>
+            <i data-lucide="flame" aria-hidden="true"></i>
             <span class="highlight-label">MOST TRENDING</span>
         </div>
         <h3 id="most-trending-name">Loading...</h3>
@@ -31,7 +32,7 @@
 
     <article class="trending-highlight">
         <div class="highlight-top">
-            <span>🚀</span>
+            <i data-lucide="rocket" aria-hidden="true"></i>
             <span class="highlight-label">TOP GAINER</span>
         </div>
         <h3 id="top-gainer-name">Loading...</h3>
@@ -42,13 +43,13 @@
 
     <article class="trending-highlight">
         <div class="highlight-top">
-            <span>👀</span>
+            <i data-lucide="eye" aria-hidden="true"></i>
             <span class="highlight-label">MOST WATCHED</span>
         </div>
         <h3 id="most-watched-name">Loading...</h3>
         <p id="most-watched-symbol">--</p>
         <strong id="most-watched-count">--</strong>
-        <small>Demo interest score</small>
+        <small>Your watchlist</small>
     </article>
 
 </section>
@@ -60,7 +61,7 @@
             <p class="eyebrow">DISCOVER ASSETS</p>
             <h3>Trending Coins</h3>
             <p class="panel-description">
-                Cryptocurrencies gaining attention in our demo market.
+                Discover cryptocurrencies gaining attention across the market.
             </p>
         </div>
 
@@ -165,7 +166,7 @@
 
     <div class="trending-footer">
         <p id="trending-result-count">Loading trending assets...</p>
-        <span>Demo rankings · Not investment advice</span>
+        <span>Market rankings · Not investment advice</span>
     </div>
 
 </section>

@@ -2,7 +2,10 @@
 {% extends "base.html" %}
 
 {% block title %}My Watchlist | CryptoScope{% endblock %}
-
+{% block meta_description %}Manage your personal cryptocurrency watchlist and keep track of your favourite digital assets.{% endblock %}
+{% block extra_head %}
+<meta name="robots" content="noindex, nofollow">
+{% endblock %}
 {% block breadcrumb %}Personal / Watchlist{% endblock %}
 
 {% block page_heading %}My Watchlist{% endblock %}

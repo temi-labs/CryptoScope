@@ -1,7 +1,7 @@
 
 // ============================================
 // CRYPTOSCOPE — DASHBOARD INTERACTIONS
-// Temporary demo data. API integration comes later.
+// Live market data powered by CoinGecko API
 // ============================================
 
 // Live cryptocurrency data from CoinGecko API

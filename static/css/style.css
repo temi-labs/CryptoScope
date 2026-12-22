@@ -1,40 +1,57 @@
 
 /* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); */
 
+
+/* LIGHT MODE */
 :root {
-    --primary: #16a34a;
-    --primary-light: #eaf8ef;
-    --background: #f7f9fc;
-    --surface: #ffffff;
-    --text: #172033;
-    --muted: #8490a3;
-    --border: #e9edf2;
-    --green: #16a34a;
-    --red: #ef4444;
-    --shadow: 0 3px 15px rgba(25, 40, 70, 0.035);
+    --primary: #0CB981;
+    --primary-light: #E5F7F1;
 
+    --background: #F5F7F6;
+    --surface: #F2F6F3;
 
-    /* Shared component theme variables */
+    --text: #0D201C;
+    --muted: #64756F;
+
+    --border: #E1E9E5;
+
+    --green: #0CB981;
+    --red: #EF5350;
+
+    --shadow: 0 4px 18px rgba(13, 32, 28, 0.045);
+
+    /* Semantic theme tokens */
+    --bg: var(--background);
     --card-bg: var(--surface);
     --border-color: var(--border);
     --text-primary: var(--text);
     --text-secondary: var(--muted);
 }
 
-
-/* DARK THEME */
+/* DARK MODE */
 :root[data-theme="dark"] {
-    --primary: #16a36a;
-    --primary-light: #183b2b;
-    --background: #101713;
-    --surface: #18221c;
-    --text: #e5eee8;
-    /* --text: #18221c; */
-    --muted: #9aa99f;
-    --border: #2b3930;
-    --green: #22c982;
-    --red: #f87171;
-    --shadow: 0 3px 15px rgba(0, 0, 0, 0.20);
+    --primary: #0CB981;
+    --primary-light: #173B30;
+
+    --background: #081412;
+    --surface: #122722;
+
+    --text: #ECF7F3;
+    --muted: #9BAFA8;
+
+    --border: #29443C;
+
+    --green: #0CB981;
+    --red: #F87171;
+
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+
+    /* Semantic theme tokens */
+    --bg: var(--background);
+    --card-bg: var(--surface);
+    --border-color: var(--border);
+    --text-primary: var(--text);
+    --text-secondary: var(--muted);
 }
 
 
@@ -139,14 +156,14 @@ a {
     padding: 13px 14px;
     margin-bottom: 5px;
     border-radius: 9px;
-    color: #647084;
+    color: var(--muted);
     font-size: 13px;
     font-weight: 500;
     transition: 0.2s ease;
 }
 
 .nav-link:hover {
-    background: #f5f8f6;
+    background: var(--primary-light);
     color: var(--primary);
 }
 
@@ -162,16 +179,16 @@ a {
 
 .sidebar-note {
     padding: 17px 14px;
-    border: 1px solid #e4f2e8;
-    background: #f7fcf8;
+    border: 1px solid var(--border);
+    background: var(--surface);
     border-radius: 12px;
     line-height: 1.7;
-    color: #65736a;
+    color: var(--muted);
     font-size: 11px;
 }
 
 .sidebar-note strong {
-    color: #263d2c;
+    color: var(--text);
 }
 
 .note-icon {
@@ -184,7 +201,7 @@ a {
 .version {
     text-align: center;
     font-size: 10px;
-    color: #a0a9b7;
+    color: var(--muted);
     margin-top: 19px;
 }
 
@@ -225,19 +242,22 @@ a {
     gap: 17px;
 }
 
-.demo-status {
+.live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.6px;
-    color: #b7791f;
-    background: #fff8e8;
+    color: var(--primary);
+    background: var(--primary-light);
     padding: 8px 11px;
     border-radius: 20px;
 }
 
 .icon-button {
     border: 1px solid var(--border);
-    background: white;
+    background: var(--surface);
     border-radius: 9px;
     width: 35px;
     height: 35px;
@@ -248,8 +268,8 @@ a {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #e8f4eb;
-    color: var(--primary);
+    background: var(--primary);
+    color: #0D201C;
     display: grid;
     place-items: center;
     font-weight: 700;
@@ -355,7 +375,7 @@ a {
 }
 
 .eyebrow {
-    color: #9aa4b2;
+    color: var(--muted);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1.1px;
@@ -387,8 +407,8 @@ a {
     padding: 9px 11px;
     border: 1px solid var(--border);
     border-radius: 7px;
-    background: white;
-    color: #657084;
+    background: var(--surface);
+    color: var(--text);
     font-size: 11px;
     outline: none;
     cursor: pointer;
@@ -495,12 +515,19 @@ a {
     padding: 10px 13px;
     border: 1px solid var(--border);
     border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
     outline: none;
     font-size: 11px;
 }
 
+.market-heading input::placeholder {
+    color: var(--muted);
+}
+
 .market-heading input:focus {
     border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(12, 185, 129, 0.10);
 }
 
 .table-wrapper {
@@ -516,11 +543,11 @@ table {
 }
 
 thead {
-    background: #f8fafc;
+    background: var(--surface);
 }
 
 th {
-    color: #8994a5;
+    color: var(--muted);
     font-size: 10px;
     font-weight: 600;
     padding: 14px 12px;
@@ -528,12 +555,12 @@ th {
 
 td {
     padding: 15px 12px;
-    border-bottom: 1px solid #f0f2f5;
+    border-bottom: 1px solid var(--border);
     font-size: 11px;
 }
 
 tbody tr:hover {
-    background: #fbfdfb;
+    background: var(--primary-light);
 }
 
 tbody tr:last-child td {
@@ -574,9 +601,10 @@ tbody tr:last-child td {
 .comparison-result {
     margin-top: 20px;
     padding: 15px;
+    border: 1px solid var(--border);
     border-radius: 9px;
-    background: #f7faf8;
-    color: #647084;
+    background: var(--surface);
+    color: var(--text);
     font-size: 11px;
     line-height: 1.8;
 }
@@ -657,9 +685,9 @@ tbody tr:last-child td {
 }
 
 .category-tag {
-    background: #f4f7f5;
-    color: #52665a;
-    border: 1px solid #edf2ee;
+    background: var(--primary-light);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 7px;
     padding: 10px 12px;
     font-size: 10px;
@@ -673,7 +701,7 @@ tbody tr:last-child td {
     justify-content: space-between;
     gap: 15px;
     padding: 25px 0 30px;
-    color: #9aa4b2;
+    color: var(--muted);
     font-size: 10px;
 }
 
@@ -750,7 +778,7 @@ tbody tr:last-child td {
         gap: 8px;
     }
 
-    .demo-status {
+    .live-status {
         font-size: 8px;
         padding: 7px;
     }
@@ -960,7 +988,7 @@ body.menu-locked {
     width: 42px;
     height: 42px;
     border: 1px solid var(--border);
-    background: white;
+    background: var(--surface);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -1308,8 +1336,8 @@ body::before {
     padding: 0 13px;
     border: 1px solid var(--border);
     border-radius: 9px;
-    background: white;
-    color: #98a2b1;
+    background: var(--surface);
+    color: var(--muted);
 }
 
 .market-search:focus-within {
@@ -1337,8 +1365,8 @@ body::before {
     padding: 0 12px;
     border: 1px solid var(--border);
     border-radius: 9px;
-    background: white;
-    color: #657084;
+    background: var(--surface);
+    color: var(--text);
     outline: none;
     font-size: 11px;
     cursor: pointer;
@@ -1402,7 +1430,7 @@ body::before {
 }
 
 .market-data-row:hover {
-    background: #f8fbf9;
+    background:var(--primary-light);
 }
 
 @keyframes market-row-in {
@@ -1441,7 +1469,7 @@ body::before {
     padding: 9px 12px;
     border: 1px solid var(--border);
     border-radius: 7px;
-    background: white;
+    background: var(--surface);
     color: var(--text);
     font-size: 10px;
     cursor: pointer;
@@ -1580,7 +1608,7 @@ html.show-preloader .preloader {
     min-height: 165px;
     border: 1px solid var(--border);
     border-radius: 13px;
-    background: white;
+    background: var(--surface);
     transition:
         transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
         box-shadow 350ms ease;
@@ -1635,7 +1663,7 @@ html.show-preloader .preloader {
 .trending-highlight strong {
     display: block;
     margin-bottom: 3px;
-    color: #159447;
+    color: var(--primary);
     font-size: 18px;
 }
 
@@ -1671,7 +1699,7 @@ html.show-preloader .preloader {
     gap: 4px;
     padding: 4px;
     border-radius: 9px;
-    background: #f2f5f3;
+    background: var(--primary-light);
 }
 
 .period-button {
@@ -1679,7 +1707,7 @@ html.show-preloader .preloader {
     border: none;
     border-radius: 7px;
     background: transparent;
-    color: #7a8790;
+    color: var(--muted);
     font-size: 10px;
     font-weight: 700;
     cursor: pointer;
@@ -1687,12 +1715,12 @@ html.show-preloader .preloader {
 }
 
 .period-button:hover {
-    color: #168b43;
+    color: var(--primary);
 }
 
 .period-button.active {
-    background: white;
-    color: #168b43;
+    background: var(--surface);
+    color: var(--primary);
     box-shadow: 0 2px 7px rgba(20, 35, 25, 0.08);
 }
 
@@ -1712,8 +1740,8 @@ html.show-preloader .preloader {
     padding: 0 13px;
     border: 1px solid var(--border);
     border-radius: 9px;
-    background: white;
-    color: #98a2b1;
+    background: var(--surface);
+    color: var(--muted);
 }
 
 .trending-search:focus-within {
@@ -1740,9 +1768,8 @@ html.show-preloader .preloader {
     height: 42px;
     padding: 0 12px;
     border: 1px solid var(--border);
-    border-radius: 9px;
-    background: white;
-    color: #657084;
+    background: var(--surface);
+    color: var(--text);
     outline: none;
     font-size: 11px;
     cursor: pointer;
@@ -1792,7 +1819,7 @@ html.show-preloader .preloader {
 }
 
 .trending-score strong {
-    color: #52615a;
+    color: var(--text);
     font-size: 10px;
 }
 
@@ -1801,8 +1828,8 @@ html.show-preloader .preloader {
     height: 31px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: white;
-    color: #9aa39e;
+    background: var(--surface);
+    color: var(--muted);
     font-size: 17px;
     cursor: pointer;
     transition:
@@ -1814,14 +1841,14 @@ html.show-preloader .preloader {
 
 .watchlist-toggle:hover {
     transform: scale(1.08);
-    border-color: #b8dfc5;
-    color: #159447;
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 .watchlist-toggle.saved {
-    border-color: #c9e8d2;
-    background: #edf9f0;
-    color: #159447;
+    border-color: var(--border);
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .trending-data-row {
@@ -1829,7 +1856,7 @@ html.show-preloader .preloader {
 }
 
 .trending-data-row:hover {
-    background: #f8fbf9;
+    background: var(--primary-light);
 }
 
 .trending-empty {
@@ -1926,8 +1953,8 @@ html.show-preloader .preloader {
     height: 45px;
     margin: 0 auto 14px;
     border-radius: 13px;
-    background: #edf8f0;
-    color: #159447;
+    background: var(--primary-light);
+    color: var(--primary);
     font-size: 20px;
 }
 
@@ -2071,7 +2098,7 @@ textarea {
 }
 
 input::placeholder {
-    color: #a0a9b7;
+    color: var(--muted);
 }
 
 /* CONSISTENT NUMBER STYLING */
@@ -2152,22 +2179,15 @@ th {
     stroke-width: 1.8;
 }
 
-/* DEMO STATUS INDICATOR */
+/* LIVE MARKET STATUS INDICATOR */
 
-.demo-status {
+.live-status {
     display: inline-flex;
     align-items: center;
     gap: 7px;
 }
 
-.demo-dot {
-    width: 7px;
-    height: 7px;
-    display: inline-block;
-    border-radius: 50%;
-    background: #d69b32;
-    box-shadow: 0 0 0 3px rgba(214, 155, 50, 0.12);
-}
+
 
 /* CONSISTENT FOCUS STATES */
 
@@ -2461,7 +2481,7 @@ so it should take priority over other hover transforms.*/
 
 .watchlist-intro h2 {
     margin: 5px 0 8px;
-    color: #17251d;
+    color: var(--text);
     font-size: 25px;
     font-weight: 700;
     letter-spacing: -0.8px;
@@ -2477,7 +2497,7 @@ so it should take priority over other hover transforms.*/
 
 .watchlist-intro .section-description {
     margin: 0;
-    color: #849087;
+    color: var(--muted);
     font-size: 13px;
 }
 
@@ -2521,14 +2541,14 @@ so it should take priority over other hover transforms.*/
     gap: 15px;
     min-height: 105px;
     padding: 20px;
-    border: 1px solid #e9eee9;
+    border: 1px solid var(--border);
     border-radius: 13px;
-    background: #fff;
+    background: var(--surface);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .watchlist-stat-card:hover {
-    border-color: #d9e9dc;
+    border-color: var(--border);
     box-shadow: 0 8px 24px rgba(20, 35, 25, 0.045);
 }
 
@@ -2540,8 +2560,8 @@ so it should take priority over other hover transforms.*/
     height: 43px;
     flex-shrink: 0;
     border-radius: 11px;
-    background: #eaf7ed;
-    color: #16a34a;
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .watchlist-stat-icon svg {
@@ -2551,14 +2571,14 @@ so it should take priority over other hover transforms.*/
 
 .watchlist-stat-card p {
     margin: 0 0 7px;
-    color: #89938c;
+    color: var(--muted);
     font-size: 12px;
     font-weight: 500;
 }
 
 .watchlist-stat-card h3 {
     margin: 0;
-    color: #1c2921;
+    color: var(--text);
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -2579,23 +2599,23 @@ so it should take priority over other hover transforms.*/
 
 .watchlist-header h3 {
     margin: 0 0 5px;
-    color: #1c2921;
+    color: var(--text);
     font-size: 16px;
     font-weight: 700;
 }
 
 .watchlist-header p {
     margin: 0;
-    color: #89938c;
+    color: var(--muted);
     font-size: 12px;
 }
 
 .watchlist-total {
     padding: 7px 11px;
-    border: 1px solid #e8eee9;
+    border: 1px solid var(--border);
     border-radius: 20px;
-    background: #f8faf8;
-    color: #647168;
+    background: var(--primary-light);
+    color: var(--muted);
     font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
@@ -2614,14 +2634,14 @@ so it should take priority over other hover transforms.*/
     max-width: 340px;
     height: 42px;
     padding: 0 13px;
-    border: 1px solid #e5ebe6;
+    border: 1px solid var(--border);
     border-radius: 9px;
-    background: #fff;
+    background: var(--surface);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .watchlist-search:focus-within {
-    border-color: #86c99a;
+    border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.08);
 }
 
@@ -2629,7 +2649,7 @@ so it should take priority over other hover transforms.*/
     width: 17px;
     height: 17px;
     flex-shrink: 0;
-    color: #98a39b;
+    color: var(--muted);
 }
 
 .watchlist-search input {
@@ -2638,13 +2658,13 @@ so it should take priority over other hover transforms.*/
     border: none;
     outline: none;
     background: transparent;
-    color: #26342a;
+    color: var(--text);
     font-family: inherit;
     font-size: 12px;
 }
 
 .watchlist-search input::placeholder {
-    color: #a0aaa2;
+    color: var(--muted);
 }
 
 .watchlist-search input:focus {
@@ -2667,12 +2687,12 @@ so it should take priority over other hover transforms.*/
 }
 
 .watchlist-table thead {
-    background: #f8faf8;
+    background: var(--surface);
 }
 
 .watchlist-table th {
     padding: 13px 15px;
-    color: #89938c;
+    color: var(--muted);
     font-size: 10px;
     font-weight: 600;
     white-space: nowrap;
@@ -2682,8 +2702,8 @@ so it should take priority over other hover transforms.*/
 
 .watchlist-table td {
     padding: 16px 15px;
-    border-bottom: 1px solid #f0f3f0;
-    color: #58645c;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
     font-size: 12px;
     white-space: nowrap;
 }
@@ -2693,7 +2713,7 @@ so it should take priority over other hover transforms.*/
 }
 
 .watchlist-table tbody tr:hover {
-    background: #fbfdfb;
+    background: var(--primary-light);
 }
 
 .watchlist-table tbody tr:last-child td {
@@ -2716,8 +2736,8 @@ so it should take priority over other hover transforms.*/
     height: 36px;
     flex-shrink: 0;
     border-radius: 50%;
-    background: #edf6ef;
-    color: #16823b;
+    background: var(--primary-light);
+    color: var(--primary);
     font-size: 13px;
     font-weight: 700;
 }
@@ -2732,20 +2752,20 @@ so it should take priority over other hover transforms.*/
 .watchlist-coin strong {
     display: block;
     margin-bottom: 4px;
-    color: #27352b;
+    color: var(--text);
     font-size: 12px;
     font-weight: 650;
 }
 
 .watchlist-coin span {
     display: block;
-    color: #99a39b;
+    color: var(--muted);
     font-size: 10px;
     font-weight: 500;
 }
 
 .watchlist-price {
-    color: #26342a !important;
+    color: var(--text) !important;
     font-weight: 650;
 }
 
@@ -2783,10 +2803,10 @@ so it should take priority over other hover transforms.*/
     justify-content: center;
     width: 33px;
     height: 33px;
-    border: 1px solid #e9eee9;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fff;
-    color: #e3a43a;
+    background: var(--surface);
+    color: var(--muted);
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -2824,8 +2844,8 @@ so it should take priority over other hover transforms.*/
     height: 58px;
     margin-bottom: 17px;
     border-radius: 17px;
-    background: #edf7ef;
-    color: #16a34a;
+    background: var(--primary-light);
+    color: var(--primary);
 }
 
 .watchlist-empty-icon svg {
@@ -2835,7 +2855,7 @@ so it should take priority over other hover transforms.*/
 
 .watchlist-empty h3 {
     margin: 0 0 9px;
-    color: #26342a;
+    color: var(--text);
     font-size: 16px;
     font-weight: 700;
 }
@@ -2843,7 +2863,7 @@ so it should take priority over other hover transforms.*/
 .watchlist-empty p {
     max-width: 350px;
     margin: 0 0 20px;
-    color: #89938c;
+    color: var(--muted);
     font-size: 12px;
     line-height: 1.7;
 }
@@ -2852,7 +2872,7 @@ so it should take priority over other hover transforms.*/
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #16a34a;
+    color: var(--primary);
     font-size: 12px;
     font-weight: 650;
     text-decoration: none;
@@ -2870,7 +2890,7 @@ so it should take priority over other hover transforms.*/
 /* Search with no matching results */
 .watchlist-no-results {
     padding: 35px 15px !important;
-    color: #89938c !important;
+    color: var(--muted) !important;
     text-align: center;
 }
 
@@ -2948,13 +2968,13 @@ so it should take priority over other hover transforms.*/
     line-height: 1.6;
 }
 
-.demo-label {
+.live-label {
     font-size: 11px;
     font-weight: 600;
     padding: 7px 11px;
     border-radius: 20px;
-    background: #fff7e6;
-    color: #b7791f;
+    background: var(--primary-light);
+    color: var(--primary);
     white-space: nowrap;
 }
 
@@ -3167,8 +3187,8 @@ so it should take priority over other hover transforms.*/
 
 .categories-table-controls input:focus,
 .categories-table-controls select:focus {
-    border-color: #6596ed;
-    box-shadow: 0 0 0 3px rgba(65, 126, 225, .1);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(12, 185, 129, 0.10);
 }
 
 .table-responsive {
@@ -3203,7 +3223,7 @@ so it should take priority over other hover transforms.*/
 }
 
 .categories-table tbody tr:hover {
-    background: rgba(120, 140, 170, .045);
+    background: var(--primary-light);
 }
 
 .categories-table .positive,
@@ -3336,120 +3356,14 @@ so it should take priority over other hover transforms.*/
 }
 
 
-/* =========================================
-   CRYPTOSCOPE - WATCHLIST DARK MODE
-========================================= */
 
-:root[data-theme="dark"] .watchlist-intro h2,
-:root[data-theme="dark"] .watchlist-stat-card h3,
-:root[data-theme="dark"] .watchlist-header h3,
-:root[data-theme="dark"] .watchlist-coin strong,
-:root[data-theme="dark"] .watchlist-price,
-:root[data-theme="dark"] .watchlist-empty h3 {
-    color: var(--text-primary);
-}
-
-:root[data-theme="dark"] .watchlist-intro .section-description,
-:root[data-theme="dark"] .watchlist-stat-card p,
-:root[data-theme="dark"] .watchlist-header p,
-:root[data-theme="dark"] .watchlist-table th,
-:root[data-theme="dark"] .watchlist-table td,
-:root[data-theme="dark"] .watchlist-coin span,
-:root[data-theme="dark"] .watchlist-empty p {
-    color: var(--text-secondary);
-}
-
-/* Watchlist cards and panel */
-
-:root[data-theme="dark"] .watchlist-stat-card,
-:root[data-theme="dark"] .watchlist-panel {
-    background: var(--surface);
-    border-color: var(--border);
-}
-
-:root[data-theme="dark"] .watchlist-stat-icon,
-:root[data-theme="dark"] .watchlist-coin-icon,
-:root[data-theme="dark"] .watchlist-empty-icon {
-    background: #20382b;
-    color: #55d69a;
-}
-
-:root[data-theme="dark"] .watchlist-total {
-    background: #202d25;
-    border-color: var(--border);
-    color: var(--muted);
-}
-
-/* Search field */
-
-:root[data-theme="dark"] .watchlist-search {
-    background: #141d18;
-    border-color: var(--border);
-}
-
-:root[data-theme="dark"] .watchlist-search input {
-    color: var(--text);
-}
-
-:root[data-theme="dark"] .watchlist-search input::placeholder {
-    color: var(--muted);
-}
-
-/* Table heading */
-
-:root[data-theme="dark"] .watchlist-table thead {
-    background: #202d25;
-}
-
-:root[data-theme="dark"] .watchlist-table th {
-    color: #a9b9ae;
-    border-bottom: 1px solid var(--border);
-}
-
-/* Table rows */
-
-:root[data-theme="dark"] .watchlist-table td {
-    border-bottom-color: var(--border);
-}
-
-:root[data-theme="dark"] .watchlist-table tbody tr:hover {
-    background: rgba(120, 140, 170, 0.12);
-    transition: background 0.2s ease;
-}
-
-/* Action button */
-
-:root[data-theme="dark"] .watchlist-remove {
-    background: #202d25;
-    border-color: var(--border);
-}
-
-:root[data-theme="dark"] .watchlist-remove:hover {
-    background: #3a2525;
-    border-color: #754040;
-    color: #ff7777;
-}
-
-
-/* WATCHLIST PRICE TEXT - DARK MODE */
-:root[data-theme="dark"] .watchlist-table td.watchlist-price {
-    color: var(--text-primary, #e5eee8) !important;
-}
 
 /* CATEGORIES TABLE HEADER */
 .categories-table thead {
-    background: #f8faf8;
+    background: var(--surface);
 }
 
-/* DARK MODE */
-:root[data-theme="dark"] .categories-table thead {
-    background: #202d25;
-}
 
-:root[data-theme="dark"] .categories-table th {
-    color: #a9b9ae;
-    border-bottom-color: var(--border);
-}
 
 /* CATEGORIES - CUSTOM SORT DROPDOWN */
 .categories-table-controls select {
@@ -3479,69 +3393,19 @@ so it should take priority over other hover transforms.*/
     color: var(--text);
 }
 
-/* Dark mode */
-:root[data-theme="dark"] .categories-table-controls select {
-    background-color: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
-}
 
-:root[data-theme="dark"] .categories-table-controls select option {
-    background: #18221c;
-    color: #e5eee8;
-}
-
-/* TRENDING HIGHLIGHT CARDS - DARK MODE */
-:root[data-theme="dark"] .trending-highlight {
-    background: var(--surface);
-    border-color: var(--border);
-}
-
-:root[data-theme="dark"] .trending-highlight h3 {
-    color: var(--text);
-}
-
-:root[data-theme="dark"] .trending-highlight p,
-:root[data-theme="dark"] .trending-highlight small {
-    color: var(--muted);
-}
 
 /* TRENDING TABLE ROW HOVER */
 
-/* LIGHT MODE */
 .trending-table tbody tr {
     transition: background 0.2s ease;
 }
 
 .trending-table tbody tr:hover {
-    background: rgba(120, 140, 170, 0.045);
+    background: var(--primary-light);
 }
 
-/* DARK MODE */
-:root[data-theme="dark"] .trending-table tbody tr:hover {
-    background: rgba(120, 140, 170, 0.12);
-}
 
-/* TRENDING SEARCH BAR - DARK MODE */
-:root[data-theme="dark"] .trending-search {
-    background: var(--surface);
-    border-color: var(--border);
-    color: var(--muted);
-}
-
-:root[data-theme="dark"] .trending-search input {
-    background: transparent;
-    color: var(--text);
-}
-
-:root[data-theme="dark"] .trending-search input::placeholder {
-    color: var(--muted);
-}
-
-:root[data-theme="dark"] .trending-search:focus-within {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.12);
-}
 
 /* TRENDING SCORE DROPDOWN */
 
@@ -3581,20 +3445,10 @@ so it should take priority over other hover transforms.*/
     outline: none;
 }
 
-/* Dark mode */
-:root[data-theme="dark"] #trending-sort {
-    background-color: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
-}
 
-:root[data-theme="dark"] #trending-sort option {
-    background: #18221c;
-    color: #e5eee8;
-}
 
 /* ======================================
-   TRENDING - CUSTOM SORT DROPDOWN
+    TRENDING - CUSTOM SORT DROPDOWN
 ====================================== */
 
 .trending-sort-dropdown {
@@ -3682,129 +3536,26 @@ so it should take priority over other hover transforms.*/
     font-weight: 600;
 }
 
-/* ======================================
-   TRENDING - PERIOD BUTTONS DARK MODE
-====================================== */
 
-:root[data-theme="dark"] .trending-period {
-    background: #202d25;
-}
-
-:root[data-theme="dark"] .period-button {
-    color: #9aa99f;
-}
-
-:root[data-theme="dark"] .period-button:hover {
-    color: #22c982;
-}
-
-:root[data-theme="dark"] .period-button.active {
-    background: #304438;
-    color: #22c982;
-    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2);
-}
 
 /* TRENDING TABLE HEADER */
 
 .trending-table thead {
-    background: #f8faf8;
+    background: var(--surface);
 }
 
 .trending-table th {
-    color: #65746a;
+    color: var(--muted);
     border-bottom: 1px solid var(--border);
 }
 
-:root[data-theme="dark"] .trending-table thead {
-    background: #202d25;
-}
 
-:root[data-theme="dark"] .trending-table th {
-    background: #202d25;
-    color: #a9b9ae;
-    border-bottom-color: var(--border);
-}
 
-/* MARKETS SEARCH - DARK MODE */
-
-:root[data-theme="dark"] .market-search {
-    background: var(--surface);
-    border-color: var(--border);
-    color: var(--muted);
-}
-
-:root[data-theme="dark"] .market-search input {
-    background: transparent;
-    color: var(--text);
-}
-
-:root[data-theme="dark"] .market-search input::placeholder {
-    color: var(--muted);
-}
-
-:root[data-theme="dark"] .market-search:focus-within {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.12);
-}
 
 /* ======================================
    MARKETS TABLE - DARK MODE
 ====================================== */
 
-/* Table header */
-:root[data-theme="dark"] .markets-table thead {
-    background: #202d25;
-}
-
-:root[data-theme="dark"] .markets-table th {
-    background: #202d25;
-    color: #a9b9ae;
-    border-bottom-color: var(--border);
-}
-
-/* Table rows */
-.markets-table tbody tr {
-    transition: background 0.2s ease;
-}
-
-.markets-table tbody tr:hover {
-    background: rgba(120, 140, 170, 0.045);
-}
-
-:root[data-theme="dark"] .markets-table tbody tr:hover {
-    background: rgba(120, 140, 170, 0.12);
-}
-
-/* Sorting buttons */
-:root[data-theme="dark"] .markets-table .sort-button {
-    color: inherit;
-}
-
-:root[data-theme="dark"] .markets-table .sort-button:hover {
-    color: var(--primary);
-}
-
-/* Pagination */
-:root[data-theme="dark"] .pagination button {
-    background: var(--surface);
-    border-color: var(--border);
-    color: var(--text);
-}
-
-:root[data-theme="dark"] .pagination button:hover:not(:disabled) {
-    background: var(--primary-light);
-    border-color: var(--primary);
-    color: var(--primary);
-}
-
-:root[data-theme="dark"] .pagination button:disabled {
-    background: var(--surface);
-    color: var(--muted);
-}
-
-:root[data-theme="dark"] .page-indicator {
-    color: var(--muted);
-}
 
 /* STABILISE MARKETS TABLE HEIGHT */
 
@@ -3838,42 +3589,8 @@ so it should take priority over other hover transforms.*/
     padding: 0;
 }
 
-/* OVERVIEW SEARCH - DARK MODE */
 
-:root[data-theme="dark"] .market-heading input {
-    background: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
-}
 
-:root[data-theme="dark"] .market-heading input::placeholder {
-    color: var(--muted);
-}
-
-:root[data-theme="dark"] .market-heading input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.12);
-}
-
-/* OVERVIEW MARKET TABLE - DARK MODE */
-
-:root[data-theme="dark"] .market-panel thead {
-    background: #202d25;
-}
-
-:root[data-theme="dark"] .market-panel th {
-    background: #202d25;
-    color: #a9b9ae;
-    border-bottom: 1px solid var(--border);
-}
-
-/* OVERVIEW COIN COMPARISON - DARK MODE */
-
-:root[data-theme="dark"] .comparison-result {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-}
 
 /* ======================================
    COMPARE COINS PAGE
@@ -4391,8 +4108,8 @@ so it should take priority over other hover transforms.*/
     padding: 8px;
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    background: var(--bg-card);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+    background: var(--surface);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
     z-index: 1000;
 
     opacity: 0;

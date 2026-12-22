@@ -2,6 +2,7 @@
 {% extends "base.html" %}
 
 {% block title %}CryptoScope | Markets{% endblock %}
+{% block meta_description %}Explore cryptocurrency prices, compare market performance and track digital assets by market capitalisation and trading volume.{% endblock %}
 {% block breadcrumb %}Markets{% endblock %}
 {% block page_heading %}Cryptocurrency Markets{% endblock %}
 
@@ -12,26 +13,20 @@
         <h2>Explore cryptocurrency prices.</h2>
         <p>Track market performance and discover digital assets.</p>
     </div>
-    <span class="demo-status">● DEMO MARKET DATA</span>
+    <span class="live-status">LIVE MARKET DATA</span>
 </section>
 
 <section class="stats-grid market-stats">
     <article class="stat-card">
         <p>Total Market Cap</p>
-        <h2>$2.48T</h2>
-        <span class="positive">↑ 2.34% (24h)</span>
+        <h2 id="market-total-market-cap">--</h2>
+        <span id="market-cap-change" class="neutral">24h change</span>
     </article>
 
     <article class="stat-card">
         <p>24h Trading Volume</p>
-        <h2>$84.6B</h2>
-        <span class="positive">↑ 5.18% (24h)</span>
-    </article>
-
-    <article class="stat-card">
-        <p>Market Sentiment</p>
-        <h2>Positive</h2>
-        <span class="positive">Market is gaining</span>
+        <h2 id="market-trading-volume">--</h2>
+        <span class="neutral">Across the global crypto market</span>
     </article>
 
     <article class="stat-card">
@@ -39,6 +34,7 @@
         <h2 id="asset-count">--</h2>
         <span class="neutral">In this market view</span>
     </article>
+
 </section>
 
 <section class="panel market-page-panel">
@@ -52,7 +48,6 @@
             </p>
         </div>
 
-        <span class="demo-status">DEMO DATA</span>
     </div>
 
     <div class="market-toolbar">
@@ -168,6 +163,8 @@
 <script>
     window.marketCoinsData = {{ market_coins | tojson }};
     window.marketApiError = {{ api_error | tojson }};
+    window.marketGlobalData = {{ global_data | tojson }};
+    window.marketGlobalError = {{ global_api_error | tojson }};
 </script>
 
 <script src="{{ url_for('static', filename='js/markets.js') }}"></script>

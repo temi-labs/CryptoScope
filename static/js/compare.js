@@ -1,7 +1,7 @@
 
 // ======================================
-// CRYPTOSCOPE - COMPARE COINS
-// Temporary demo data
+// CRYPTOSCOPE — COMPARE COINS
+// Live market data powered by CoinGecko API
 // ======================================
 
 const compareCoins = (window.compareCoinsData || []).map(coin => ({

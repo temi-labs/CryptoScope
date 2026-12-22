@@ -1,8 +1,8 @@
 
-// CRYPTOSCOPE MARKETS PAGE
-// Temporary illustrative data. CoinGecko integration comes later.
-
-// Live cryptocurrency data from CoinGecko API
+// ============================================
+// CRYPTOSCOPE — MARKETS PAGE
+// Live market data powered by CoinGecko API
+// ============================================
 
 const marketCoins = (window.marketCoinsData || []).map(coin => ({
     name: coin.name,
@@ -13,6 +13,42 @@ const marketCoins = (window.marketCoinsData || []).map(coin => ({
     marketCap: coin.market_cap ?? 0,
     volume: coin.total_volume ?? 0
 }));
+
+const globalData = window.marketGlobalData || {};
+
+const marketCapElement = document.getElementById("market-total-market-cap");
+const marketCapChangeElement = document.getElementById("market-cap-change");
+const tradingVolumeElement = document.getElementById("market-trading-volume");
+
+if (globalData.total_market_cap && marketCapElement) {
+    marketCapElement.textContent =
+        formatGlobalCompact(globalData.total_market_cap.usd ?? 0);
+}
+
+if (globalData.total_volume && tradingVolumeElement) {
+    tradingVolumeElement.textContent =
+        formatGlobalCompact(globalData.total_volume.usd ?? 0);
+}
+
+if (
+    marketCapChangeElement &&
+    globalData.market_cap_change_percentage_24h_usd != null
+) {
+    const change = globalData.market_cap_change_percentage_24h_usd;
+
+    marketCapChangeElement.textContent =
+        `${change >= 0 ? "↑ " : "↓ "}${Math.abs(change).toFixed(2)}% (24h)`;
+
+    marketCapChangeElement.className =
+        change >= 0 ? "positive" : "negative";
+}
+
+function formatGlobalCompact(value) {
+    if (value >= 1e12) return "$" + (value / 1e12).toFixed(2) + "T";
+    if (value >= 1e9) return "$" + (value / 1e9).toFixed(2) + "B";
+    if (value >= 1e6) return "$" + (value / 1e6).toFixed(2) + "M";
+    return "$" + value.toLocaleString("en-US");
+}
 
 const marketsBody = document.getElementById("markets-table-body");
 
@@ -266,7 +302,6 @@ if (marketsBody) {
         }
     });
 
-    // Render the demo data after the skeleton preview.
-    // This is a temporary local demonstration, not an API request.
+    // Render the market data after the skeleton preview.
     renderMarkets();
 }

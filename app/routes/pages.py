@@ -1,5 +1,5 @@
 
-from flask import Blueprint, render_template, jsonify, request, g
+from flask import Blueprint, render_template, jsonify, request, g, Response, url_for
 from flask_login import login_required
 
 pages = Blueprint("pages", __name__)
@@ -189,7 +189,10 @@ def compare_market_chart():
 
 @pages.route("/markets")
 def markets():
-    from app.services.coingecko import get_market_coins
+    from app.services.coingecko import (
+        get_market_coins,
+        get_global_market_data
+    )
 
     try:
         market_coins = get_market_coins(per_page=100)
@@ -199,10 +202,20 @@ def markets():
         market_coins = []
         api_error = str(error)
 
+    try:
+        global_data = get_global_market_data().get("data", {})
+        global_api_error = None
+
+    except (RuntimeError, ValueError) as error:
+        global_data = {}
+        global_api_error = str(error)
+
     return render_template(
         "markets.html",
         market_coins=market_coins,
-        api_error=api_error
+        api_error=api_error,
+        global_data=global_data,
+        global_api_error=global_api_error
     )
 
 
@@ -335,3 +348,38 @@ def watchlist():
         api_error=api_error
     )
 
+@pages.route("/robots.txt")
+def robots_txt():
+    content = f"""User-agent: *
+Allow: /
+Disallow: /watchlist
+Disallow: /login
+Disallow: /register
+
+Sitemap: {url_for('pages.sitemap_xml', _external=True)}
+"""
+    return Response(content, mimetype="text/plain")
+
+
+@pages.route("/sitemap.xml")
+def sitemap_xml():
+    public_pages = [
+        "pages.dashboard",
+        "pages.markets",
+        "pages.trending",
+        "pages.compare",
+        "pages.categories",
+    ]
+
+    urls = "".join(
+        f"<url><loc>{url_for(endpoint, _external=True)}</loc></url>"
+        for endpoint in public_pages
+    )
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"{urls}</urlset>"
+    )
+
+    return Response(xml, mimetype="application/xml")

@@ -8,6 +8,17 @@
 
     <title>{% block title %}CryptoScope{% endblock %}</title>
 
+    <meta name="description" content="{% block meta_description %}Track cryptocurrency prices, market trends, market capitalisation and your favourite digital assets with CryptoScope.{% endblock %}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CryptoScope">
+    <meta property="og:title" content="{% block og_title %}CryptoScope — Cryptocurrency Market Tracker{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Explore cryptocurrency prices, market trends and digital assets with CryptoScope.{% endblock %}">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="CryptoScope — Cryptocurrency Market Tracker">
+    <meta name="twitter:description" content="Track cryptocurrency prices and explore the crypto market with CryptoScope.">
+
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/cryptoscope-favicon.jpg') }}">
 
     <!-- Typography: Inter -->
@@ -237,8 +248,8 @@
             </div>
 
             <footer class="footer">
-                <p>© 2026 CryptoScope. Cryptocurrency market tracking made simple.</p>
-                <span>Market data shown is illustrative demo data.</span>
+                <p>© 2026 CryptoScope. All rights reserved.</p>
+                <span>Powered by CoinGecko · Built by Temi-Labs</span>
             </footer>
 
         </main>
