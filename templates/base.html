@@ -30,6 +30,15 @@
     <!-- Lucide icon library -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("cryptoscope-theme") || "light";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        } catch (error) {
+            document.documentElement.setAttribute("data-theme", "light");
+        }
+    </script>
+
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 

@@ -136,9 +136,12 @@ try {
 
 applyTheme(savedTheme);
 
+
 // Listen for switch changes
+let themeTransitionTimer;
+
 if (themeToggle) {
-    themeToggle.addEventListener("change", () => {
+     themeToggle.addEventListener("change", () => {
         const selectedTheme = themeToggle.checked ? "dark" : "light";
 
         applyTheme(selectedTheme);
@@ -150,7 +153,6 @@ if (themeToggle) {
         }
     });
 }
-
 
 
 // ======================================

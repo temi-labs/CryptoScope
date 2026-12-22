@@ -1,6 +1,10 @@
 
 /* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); */
 
+/* ======================================
+    ANIMATABLE THEME COLOUR PROPERTIES
+====================================== */
+
 
 /* LIGHT MODE */
 :root {
@@ -71,6 +75,7 @@ body {
     color: var(--text);
     font-size: 14px;
 }
+
 
 button, input, select {
     font: inherit;
@@ -867,17 +872,26 @@ html {
     background: #16a34a;
 }
 
-/* PAGE PRELOADER */
+/* ======================================
+   CRYPTOSCOPE — BRANDED PRELOADER
+====================================== */
 
 .preloader {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: #111312;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(12, 185, 129, 0.09),
+            transparent 35%
+        ),
+        #081412;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
 .preloader-hidden {
@@ -890,68 +904,90 @@ html {
     display: flex;
     align-items: center;
     flex-direction: column;
-    gap: 13px;
-    animation: loader-appear 0.7s ease;
+    gap: 14px;
+    animation: loader-appear 0.65s ease both;
 }
 
 .preloader-logo {
-    width: 62px;
-    height: 62px;
-    border-radius: 18px;
+    width: 66px;
+    height: 66px;
+    border-radius: 19px;
     display: grid;
     place-items: center;
-    background: linear-gradient(145deg, #4bcc00, #168c37);
-    color: white;
-    font-size: 30px;
+    background: linear-gradient(145deg, #0CB981, #087A5B);
+    color: #FFFFFF;
+    font-size: 31px;
     font-weight: 800;
-    box-shadow: 0 0 35px rgba(75, 204, 0, 0.2);
+    letter-spacing: -2px;
+    box-shadow: 0 0 38px rgba(12, 185, 129, 0.18);
 }
 
 .preloader-content h2 {
-    color: white;
-    font-size: 25px;
-    letter-spacing: -1px;
+    color: #ECF7F3;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
 }
 
 .preloader-content h2 span {
-    color: #4bcc00;
+    color: #0CB981;
 }
 
 .preloader-content p {
-    color: #929a94;
+    color: #9BAFA8;
     font-size: 11px;
+    letter-spacing: 0.35px;
 }
 
 .loader-track {
-    width: 170px;
+    width: 180px;
     height: 3px;
-    background: #303530;
-    border-radius: 10px;
+    margin-top: 12px;
     overflow: hidden;
-    margin-top: 10px;
+    border-radius: 10px;
+    background: #29443C;
 }
 
 .loader-progress {
-    width: 40%;
+    width: 38%;
     height: 100%;
-    background: #4bcc00;
     border-radius: inherit;
-    animation: loader-progress 1.4s ease-in-out infinite;
+    background: #0CB981;
+    animation: loader-progress 1.35s ease-in-out infinite;
 }
 
 @keyframes loader-progress {
-    0% { transform: translateX(-110%); }
-    100% { transform: translateX(280%); }
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(370%);
+    }
 }
 
 @keyframes loader-appear {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader,
+    .preloader-content {
+        transition: none;
+        animation: none;
+    }
+
+    .loader-progress {
+        animation: none;
+        width: 100%;
     }
 }
 
@@ -3333,7 +3369,7 @@ so it should take priority over other hover transforms.*/
     left: var(--slider-offset);
     top: 50%;
     transform: translateY(-50%);
-    background: linear-gradient(40deg, #ff0080, #ff8c00 70%);
+    background: #0CB981;
     transition: 0.4s;
 }
 
@@ -3344,7 +3380,7 @@ so it should take priority over other hover transforms.*/
 
 .switch input:checked + .slider::before {
     left: calc(100% - (var(--size-of-icon) + var(--slider-offset)));
-    background: #303136;
+    background: #ECF7F3;
     box-shadow:
         inset -3px -2px 5px -2px #8983f7,
         inset -10px -4px 0 0 #a3dafb;
