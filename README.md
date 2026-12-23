@@ -20,6 +20,14 @@ The application combines real-time cryptocurrency market data with a clean, resp
 - **Background Discovery** — Automatically check for newly discovered coins using a scheduled background worker.
 - **API Caching and Fallbacks** — Improve performance and handle temporary API availability issues.
 
+## Screenshots
+
+### Dashboard
+![CryptoScope Dashboard](docs/screenshots/dashboard.webp)
+
+### Cryptocurrency Markets
+![CryptoScope Markets](docs/screenshots/markets.webp)
+
 ## Technology Stack
 
 | Technology | Purpose |
@@ -172,6 +180,10 @@ The production application is hosted on Render, uses Neon PostgreSQL for persist
 **temi-labs**
 
 GitHub: [@temi-labs](https://github.com/temi-labs)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
