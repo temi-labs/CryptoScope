@@ -2417,6 +2417,21 @@ select:focus-visible {
     .custom-dropdown {
         width: 145px;
     }
+
+    .comparison-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .comparison-controls .custom-dropdown {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .comparison-controls > span {
+        align-self: center;
+    }
 }
 
 
